@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111820;color:#fff;font-family:Inter,Arial,sans-serif}
+#game{position:relative;width:100%;height:100%;isolation:isolate}
+canvas{display:block;width:100%;height:100%}
+.topbar{position:absolute;z-index:2;top:22px;left:28px;right:28px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.brand{font-family:'Barlow Condensed',Impact,sans-serif;font-size:28px;line-height:.9;font-weight:900;letter-spacing:2.8px;text-shadow:0 3px 16px #0008}
+.brand span{color:#ffb52e}.brand small{display:block;margin-top:8px;color:#d3dce3;font:700 8px Inter,sans-serif;letter-spacing:2px}
+.hud{display:flex;gap:9px}.hud-card{min-width:82px;padding:10px 13px;background:#07111ddd;border:1px solid #ffffff24;border-radius:8px;box-shadow:0 7px 24px #0003}
+.hud-label{display:block;color:#9eacb8;font-size:8px;font-weight:800;letter-spacing:1.5px;margin-bottom:4px}
+.hud-card strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:25px;line-height:1}
+.speed-card{min-width:130px}.speed-card div{display:flex;align-items:baseline;gap:6px}.speed-card strong{font-size:32px}.speed-card small{font-size:8px;color:#c2cbd3;font-weight:700}
+.event-card{position:absolute;z-index:2;top:112px;left:28px;max-width:300px;text-shadow:0 3px 15px #0009;pointer-events:none}
+.eyebrow{font-size:9px;font-weight:800;letter-spacing:2px;color:#ffb52e}
+.event-card h1{font-family:'Barlow Condensed',Impact,sans-serif;font-size:38px;line-height:1;margin:7px 0 5px;letter-spacing:1px}
+.event-card p{font-size:11px;line-height:1.5;color:#e0e6eb;margin:0 0 14px}
+.event-line{font-size:8px;font-weight:800;letter-spacing:1.5px;color:#d6e0e6}
+.live-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#65e6a0;box-shadow:0 0 10px #65e6a0}
+.damage-wrap{position:absolute;z-index:2;left:28px;bottom:78px;width:190px;padding:11px 12px;background:#07111dcc;border:1px solid #ffffff24;border-radius:8px}
+.damage-heading{display:flex;justify-content:space-between;gap:10px;font-size:8px;font-weight:800;letter-spacing:1px;color:#aebbc5}
+.damage-heading b{color:#69e2a0;letter-spacing:.4px}.damage-track{height:5px;margin-top:9px;background:#ffffff24;border-radius:9px;overflow:hidden}
+#damageBar{height:100%;width:100%;background:linear-gradient(90deg,#48d88a,#b7e86a);border-radius:9px;transition:width .2s,background .2s}
+.bottom-left,.bottom-right{position:absolute;z-index:2;bottom:23px}.bottom-left{left:28px}.bottom-right{right:28px;display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.status{font-size:9px;font-weight:800;letter-spacing:1.5px}.help{margin-top:7px;color:#d5dce2;font-size:8px;font-weight:600;letter-spacing:1px;text-shadow:0 2px 7px #000}
+button{border:0;border-radius:6px;padding:11px 14px;background:#ffb52e;color:#171a1d;font-size:9px;font-weight:900;letter-spacing:1px;cursor:pointer;box-shadow:0 5px 20px #0004}
+button:hover{background:#ffd071}button.secondary{background:#142331eF;color:#f5f7f8;border:1px solid #ffffff38}button.secondary:hover{background:#263b4d}
+.right-help{text-align:right}
+#loading{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:#111820;color:#ffb52e;font-size:9px;font-weight:900;letter-spacing:3px;transition:opacity .55s}
+#loading.hidden{opacity:0;pointer-events:none}.loader-mark{display:grid;place-items:center;width:52px;height:52px;border:2px solid #ffb52e;border-radius:12px;font:900 22px 'Barlow Condensed',Impact,sans-serif;letter-spacing:1px;transform:skew(-8deg)}
+@media(max-width:650px){.topbar{left:14px;right:14px;top:14px}.brand{font-size:20px}.brand small{font-size:6px}.hud{gap:5px}.hud-card{min-width:58px;padding:8px}.speed-card{min-width:91px}.speed-card strong{font-size:25px}.event-card{left:14px;top:100px;max-width:230px}.event-card h1{font-size:31px}.damage-wrap{left:14px;bottom:100px;width:160px}.bottom-left{left:14px;bottom:20px}.bottom-right{right:14px;bottom:20px}.bottom-right button{font-size:7px;padding:9px}.help{font-size:7px}.right-help{max-width:200px}}

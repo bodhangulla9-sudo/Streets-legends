@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Legends | Phase 1</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game">
+    <div class="topbar">
+      <div class="brand">STREET <span>LEGENDS</span><small>PHASE 01 · DRIVING FOUNDATION</small></div>
+      <div class="hud">
+        <div class="hud-card speed-card"><span class="hud-label">SPEED</span><div><strong id="speed">0</strong><small>KM/H</small></div></div>
+        <div class="hud-card"><span class="hud-label">GEAR</span><strong id="gear">1</strong></div>
+        <div class="hud-card"><span class="hud-label">CONDITION</span><strong id="condition">100%</strong></div>
+      </div>
+    </div>
+
+    <section class="event-card">
+      <span class="eyebrow">LEGENDS CITY · TEST CIRCUIT</span>
+      <h1>Free Drive</h1>
+      <p>Learn the car, test the corners and explore the circuit.</p>
+      <div class="event-line"><span class="live-dot"></span> VEHICLE TEST SESSION</div>
+    </section>
+
+    <div class="damage-wrap">
+      <div class="damage-heading"><span>VEHICLE CONDITION</span><b id="conditionLabel">Excellent</b></div>
+      <div class="damage-track"><div id="damageBar"></div></div>
+    </div>
+
+    <div class="bottom-left">
+      <div class="status"><span class="live-dot"></span> ENGINE RUNNING</div>
+      <div class="help">WASD / ARROWS TO DRIVE</div>
+    </div>
+
+    <div class="bottom-right">
+      <button id="cameraButton">CAMERA · THIRD PERSON (C)</button>
+      <button id="transmissionButton" class="secondary">TRANSMISSION · AUTOMATIC (M)</button>
+      <div class="help right-help">SPACE · HANDBRAKE &nbsp; | &nbsp; R · RESET CAR</div>
+    </div>
+
+    <div id="loading"><div class="loader-mark">SL</div><span>PREPARING THE CIRCUIT...</span></div>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
