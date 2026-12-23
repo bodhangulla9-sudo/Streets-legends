@@ -1,0 +1,499 @@
+```
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Street Legends</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ranked.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <main id="game">
+
+    <!-- 3D GAME WORLD -->
+    <div id="world"></div>
+
+    <!-- GARAGE HOMEPAGE -->
+    <section id="garageScreen" class="screen">
+
+      <header class="garage-header">
+
+        <div class="brand">
+          STREET <span>LEGENDS</span>
+          <small>THE ULTIMATE DRIVING EXPERIENCE</small>
+        </div>
+
+        <div class="player-info">
+          <div class="money-box">
+            <span>CASH</span>
+            <strong id="money">$2,500</strong>
+          </div>
+        </div>
+
+      </header>
+
+      <div class="garage-heading">
+        <span class="eyebrow">YOUR PERSONAL WORKSHOP</span>
+        <h1>THE GARAGE</h1>
+        <p>Build your car. Make it yours. Rule the streets.</p>
+      </div>
+
+      <!-- GARAGE NAVIGATION -->
+      <nav class="garage-tabs">
+
+        <button class="tab-button active" data-tab="upgrades">
+          UPGRADES
+        </button>
+
+        <button class="tab-button" data-tab="skins">
+          PAINT & SKINS
+        </button>
+
+        <button class="tab-button" data-tab="parts">
+          CAR PARTS
+        </button>
+
+        <button class="tab-button" data-tab="dealership">
+          DEALERSHIP
+        </button>
+
+      </nav>
+
+      <!-- SHOP CONTENT -->
+      <div class="garage-content">
+
+        <!-- UPGRADES -->
+        <section id="upgradesTab" class="shop-tab active">
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">PERFORMANCE</span>
+              <h2>UPGRADE YOUR MACHINE</h2>
+            </div>
+            <span class="section-description">
+              Improve your car's performance.
+            </span>
+          </div>
+
+          <div class="shop-grid">
+
+            <article class="shop-card">
+              <div class="shop-icon">⚡</div>
+              <h3>ENGINE</h3>
+              <p>Increase acceleration and top speed.</p>
+              <div class="upgrade-level">
+                LEVEL <span id="engineLevel">1</span>
+              </div>
+              <button class="buy-button" id="engineBuy">
+                UPGRADE · $500
+              </button>
+            </article>
+
+            <article class="shop-card">
+              <div class="shop-icon">🏁</div>
+              <h3>TYRES</h3>
+              <p>Improve grip and cornering control.</p>
+              <div class="upgrade-level">
+                LEVEL <span id="tyreLevel">1</span>
+              </div>
+              <button class="buy-button" id="tyreBuy">
+                UPGRADE · $500
+              </button>
+            </article>
+
+            <article class="shop-card">
+              <div class="shop-icon">🛑</div>
+              <h3>BRAKES</h3>
+              <p>Improve braking power and control.</p>
+              <div class="upgrade-level">
+                LEVEL <span id="brakeLevel">1</span>
+              </div>
+              <button class="buy-button" id="brakeBuy">
+                UPGRADE · $500
+              </button>
+            </article>
+
+            <article class="shop-card">
+              <div class="shop-icon">🔧</div>
+              <h3>SUSPENSION</h3>
+              <p>Improve stability and handling.</p>
+              <div class="upgrade-level">
+                LEVEL <span id="suspensionLevel">1</span>
+              </div>
+              <button class="buy-button" id="suspensionBuy">
+                UPGRADE · $500
+              </button>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- SKINS -->
+        <section id="skinsTab" class="shop-tab">
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">CUSTOMISATION</span>
+              <h2>CHOOSE YOUR COLOUR</h2>
+            </div>
+            <span class="section-description">
+              Give your car a unique look.
+            </span>
+          </div>
+
+          <div class="shop-grid">
+
+            <article class="shop-card skin-card">
+              <div class="paint-preview red"></div>
+              <h3>RACING RED</h3>
+              <p>A classic racing finish.</p>
+              <button class="buy-button skin-buy"
+                data-skin="red" data-price="0">
+                EQUIP · FREE
+              </button>
+            </article>
+
+            <article class="shop-card skin-card">
+              <div class="paint-preview blue"></div>
+              <h3>ELECTRIC BLUE</h3>
+              <p>A bold metallic blue finish.</p>
+              <button class="buy-button skin-buy"
+                data-skin="blue" data-price="400">
+                BUY · $400
+              </button>
+            </article>
+
+            <article class="shop-card skin-card">
+              <div class="paint-preview black"></div>
+              <h3>MIDNIGHT BLACK</h3>
+              <p>A stealth-inspired finish.</p>
+              <button class="buy-button skin-buy"
+                data-skin="black" data-price="600">
+                BUY · $600
+              </button>
+            </article>
+
+            <article class="shop-card skin-card">
+              <div class="paint-preview gold"></div>
+              <h3>CHAMPAGNE GOLD</h3>
+              <p>A premium metallic finish.</p>
+              <button class="buy-button skin-buy"
+                data-skin="gold" data-price="1000">
+                BUY · $1,000
+              </button>
+            </article>
+
+            <article class="shop-card skin-card">
+              <div class="paint-preview white"></div>
+              <h3>PEARL WHITE</h3>
+              <p>A clean premium finish.</p>
+              <button class="buy-button skin-buy"
+                data-skin="white" data-price="800">
+                BUY · $800
+              </button>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- PARTS -->
+        <section id="partsTab" class="shop-tab">
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">EXTERIOR MODIFICATIONS</span>
+              <h2>MAKE IT YOURS</h2>
+            </div>
+            <span class="section-description">
+              Add custom parts to your vehicle.
+            </span>
+          </div>
+
+          <div class="shop-grid">
+
+            <article class="shop-card">
+              <div class="shop-icon">🏎️</div>
+              <h3>SPORT SPOILER</h3>
+              <p>Add a racing spoiler to your car.</p>
+              <button class="buy-button part-buy"
+                data-part="spoiler" data-price="750">
+                BUY · $750
+              </button>
+            </article>
+
+            <article class="shop-card">
+              <div class="shop-icon">⚙️</div>
+              <h3>ALLOY RIMS</h3>
+              <p>Upgrade your wheels with alloy rims.</p>
+              <button class="buy-button part-buy"
+                data-part="rims" data-price="500">
+                BUY · $500
+              </button>
+            </article>
+
+            <article class="shop-card">
+              <div class="shop-icon">💡</div>
+              <h3>BLUE UNDERGLOW</h3>
+              <p>Add a custom blue lighting effect.</p>
+              <button class="buy-button part-buy"
+                data-part="underglow" data-price="650">
+                BUY · $650
+              </button>
+            </article>
+
+          </div>
+
+        </section>
+
+        <!-- DEALERSHIP -->
+        <section id="dealershipTab" class="shop-tab">
+
+          <div class="dealership-panel">
+
+            <span class="eyebrow">COMING SOON</span>
+
+            <h2>THE DEALERSHIP</h2>
+
+            <p>
+              A collection of new vehicles is coming.
+              Earn cash, customise your current car
+              and prepare for your next upgrade.
+            </p>
+
+            <div class="dealership-car-icon">🏎️</div>
+
+            <span class="coming-soon">NEW CARS COMING SOON</span>
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- RANKED RACING -->
+      <section id="rankedPanel" class="ranked-panel">
+        <div class="ranked-panel-top">
+          <div>
+            <span class="eyebrow">COMPETITIVE SERIES</span>
+            <h2>RANKED RACING</h2>
+            <p>Race against increasingly skilled rivals. Earn three wins to advance.</p>
+          </div>
+          <div class="rank-emblem" id="rankEmblem">B</div>
+        </div>
+        <div class="ranked-summary">
+          <div><span class="ranked-label">CURRENT RANK</span><strong id="rankName">BRONZE I</strong></div>
+          <div><span class="ranked-label">WINS THIS RANK</span><strong id="rankWins">0 / 3</strong></div>
+          <div><span class="ranked-label">RACE DIFFICULTY</span><strong id="rankDifficulty">ROOKIE</strong></div>
+        </div>
+        <div class="rank-stars" id="rankStars" aria-label="Rank promotion progress">
+          <span>☆</span><span>☆</span><span>☆</span>
+        </div>
+        <div class="ranked-progress-track"><div id="rankProgress"></div></div>
+        <div class="ranked-bottom">
+          <span id="rankNext">Next promotion: Bronze II</span>
+          <button id="rankedStartButton" class="ranked-start">START RANKED RACE →</button>
+        </div>
+        <p class="ranked-note">Your garage, upgrades, paint and cash stay separate from ranked progress.</p>
+      </section>
+
+      <!-- DRIVE BUTTON -->
+      <footer class="garage-footer">
+
+        <div class="garage-status">
+          <span class="live-dot"></span>
+          VEHICLE READY
+        </div>
+
+        <div class="garage-actions">
+          <button id="normalRaceStartButton" class="normal-race-start">START RACE <span>🏁</span></button>
+          <button id="driveButton" class="drive-button">FREE DRIVE <span>→</span></button>
+        </div>
+
+      </footer>
+
+    </section>
+
+    <!-- DRIVING INTERFACE -->
+    <section id="drivingScreen" class="screen hidden">
+
+      <header class="topbar">
+
+        <div class="brand">
+          STREET <span>LEGENDS</span>
+          <small>CITY DRIVING</small>
+        </div>
+
+        <div class="hud">
+
+          <div class="hud-card speed-card">
+            <span class="hud-label">SPEED</span>
+            <div>
+              <strong id="speed">0</strong>
+              <small>KM/H</small>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">GEAR</span>
+            <strong id="gear">1</strong>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">CONDITION</span>
+            <strong id="condition">100%</strong>
+          </div>
+
+        </div>
+
+      </header>
+
+      <section class="event-card">
+
+        <span class="eyebrow">LEGENDS CITY</span>
+
+        <h1>FREE DRIVE</h1>
+
+        <p>Explore the city and test your vehicle.</p>
+
+        <div class="event-line">
+          <span class="live-dot"></span>
+          VEHICLE SESSION ACTIVE
+        </div>
+
+      </section>
+
+      <div class="damage-wrap">
+
+        <div class="damage-heading">
+          <span>VEHICLE CONDITION</span>
+          <b id="conditionLabel">Excellent</b>
+        </div>
+
+        <div class="damage-track">
+          <div id="damageBar"></div>
+        </div>
+
+      </div>
+
+      <div class="bottom-left">
+
+        <div class="status">
+          <span class="live-dot"></span>
+          ENGINE RUNNING
+        </div>
+
+        <div class="help">
+          WASD / ARROWS TO DRIVE
+        </div>
+
+      </div>
+
+      <div class="bottom-right">
+
+        <button id="cameraButton">
+          CAMERA · THIRD PERSON (C)
+        </button>
+
+        <button id="transmissionButton" class="secondary">
+          TRANSMISSION · AUTOMATIC (M)
+        </button>
+
+        <button id="returnGarageButton" class="secondary">
+          RETURN TO GARAGE
+        </button>
+
+        <div class="help right-help">
+          SPACE · HANDBRAKE &nbsp; | &nbsp; R · RESET CAR
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- NORMAL RACE OVERLAY -->
+    <section id="normalRaceScreen" class="ranked-race-screen hidden" aria-live="polite">
+      <div class="race-topline">
+        <div><span class="race-kicker">STREET LEGENDS · OPEN SERIES</span><h2>NORMAL RACE</h2></div>
+        <div class="race-lap" id="normalRaceStatus">RACE STARTING</div>
+      </div>
+      <div class="race-countdown" id="normalRaceCountdown">3</div>
+      <div class="race-track-card">
+        <div class="race-track-heading"><span>LIVE RACE POSITIONS</span><span id="normalRaceClock">00:00</span></div>
+        <div id="normalRaceRows" class="race-rows"></div>
+      </div>
+      <div class="race-instructions">HOLD W / ↑ TO ACCELERATE · A / D TO STEER · S / ↓ TO BRAKE</div>
+      <div class="race-bottom">
+        <div><span class="race-kicker">YOUR POSITION</span><strong id="normalPlayerPosition">—</strong></div>
+        <div><span class="race-kicker">RACE PROGRESS</span><strong id="normalPlayerProgress">0%</strong></div>
+        <button id="normalRaceExitButton" class="race-exit">EXIT RACE</button>
+      </div>
+      <div id="normalRaceResult" class="race-result hidden">
+        <div class="result-kicker" id="normalResultKicker">RACE COMPLETE</div>
+        <h2 id="normalResultTitle">VICTORY</h2>
+        <p id="normalResultDescription"></p>
+        <div id="normalResultStars" class="result-stars"></div>
+        <button id="normalRaceContinueButton">RETURN TO GARAGE</button>
+      </div>
+    </section>
+
+    <!-- RANKED RACE OVERLAY -->
+    <section id="rankedRaceScreen" class="ranked-race-screen hidden" aria-live="polite">
+      <div class="race-topline">
+        <div><span class="race-kicker">STREET LEGENDS · RANKED SERIES</span><h2 id="raceRankTitle">BRONZE I</h2></div>
+        <div class="race-lap" id="raceStatus">RACE STARTING</div>
+      </div>
+      <div class="race-countdown" id="raceCountdown">3</div>
+      <div class="race-track-card">
+        <div class="race-track-heading"><span>LIVE RACE POSITIONS</span><span id="raceClock">00:00</span></div>
+        <div id="raceRows" class="race-rows"></div>
+      </div>
+      <div class="race-instructions">DRIVE WITH W / ↑ · STEER WITH A / D · BRAKE WITH S / ↓</div>
+      <div class="race-bottom">
+        <div><span class="race-kicker">YOUR POSITION</span><strong id="playerPosition">—</strong></div>
+        <div><span class="race-kicker">RACE PROGRESS</span><strong id="playerProgress">0%</strong></div>
+        <button id="rankedExitButton" class="race-exit">EXIT RACE</button>
+      </div>
+      <div id="raceResult" class="race-result hidden">
+        <div class="result-kicker" id="resultKicker">RACE COMPLETE</div>
+        <h2 id="resultTitle">VICTORY</h2>
+        <p id="resultDescription"></p>
+        <div id="resultStars" class="result-stars"></div>
+        <button id="raceContinueButton">CONTINUE</button>
+      </div>
+    </section>
+
+    <!-- LOADING SCREEN -->
+    <div id="loading">
+
+      <div class="loader-mark">SL</div>
+
+      <span>PREPARING STREET LEGENDS...</span>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="ranked.js"></script>
+
+</body>
+</html>
+```
