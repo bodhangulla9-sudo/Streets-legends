@@ -1,0 +1,130 @@
+/* STREET LEGENDS — RANKED RACING */
+.ranked-panel {
+  max-width: 1050px;
+  margin: 20px 0 25px;
+  padding: 22px 25px;
+  background: linear-gradient(125deg, rgba(20,34,48,.97), rgba(7,14,22,.97));
+  border: 1px solid #ffb52e55;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px #0005;
+}
+.ranked-panel-top,.ranked-bottom,.race-topline,.race-track-heading,.race-bottom {
+  display:flex; justify-content:space-between; align-items:center; gap:15px;
+}
+.ranked-panel h2 { margin:5px 0 4px; font:900 30px 'Barlow Condensed',Impact,sans-serif; letter-spacing:1.5px; }
+.ranked-panel p { margin:0; color:#aab7c2; font-size:10px; line-height:1.5; }
+.rank-emblem {
+  display:grid; place-items:center; width:58px; height:58px; flex:0 0 58px;
+  border:2px solid var(--gold); border-radius:50%; color:var(--gold);
+  font:900 30px 'Barlow Condensed',sans-serif; box-shadow:0 0 24px #ffb52e25;
+}
+.ranked-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:19px 0 12px; }
+.ranked-summary > div { padding:12px 14px; background:#ffffff08; border:1px solid #ffffff12; border-radius:5px; }
+.ranked-label { display:block; color:#94a4b1; font-size:8px; font-weight:800; letter-spacing:1.4px; margin-bottom:5px; }
+.ranked-summary strong { font:800 19px 'Barlow Condensed',sans-serif; letter-spacing:.7px; }
+.rank-stars { display:flex; gap:9px; color:#66717c; font-size:25px; line-height:1; margin:12px 0 8px; }
+.rank-stars .earned { color:var(--gold); text-shadow:0 0 12px #ffb52e70; }
+.ranked-progress-track { height:5px; background:#ffffff18; border-radius:8px; overflow:hidden; }
+.ranked-progress-track div { height:100%; width:0; background:linear-gradient(90deg,#d78b1e,#ffda78); transition:width .25s; }
+.ranked-bottom { margin-top:14px; color:#d9e0e5; font-size:10px; font-weight:700; }
+.ranked-start { padding:13px 17px; background:var(--gold); color:#121820; border-radius:3px; }
+.ranked-note { margin-top:12px !important; color:#82919d !important; }
+.ranked-race-screen {
+  position:absolute; inset:0; z-index:8; padding:25px 4.5%; color:#fff;
+  background:radial-gradient(ellipse at 50% 25%,#20364b 0%,#0b1723 55%,#060b11 100%);
+  overflow:auto;
+}
+.race-topline h2 { margin:5px 0; font:900 clamp(34px,5vw,55px) 'Barlow Condensed',Impact,sans-serif; letter-spacing:2px; }
+.race-kicker { color:var(--gold); font-size:9px; font-weight:900; letter-spacing:2px; }
+.race-lap { padding:10px 15px; border:1px solid #ffffff30; background:#07111dcc; border-radius:5px; font-size:10px; font-weight:900; letter-spacing:1.5px; }
+.race-countdown {
+  position:absolute; top:20%; left:50%; transform:translate(-50%,-50%);
+  color:var(--gold); font:900 clamp(80px,15vw,150px) 'Barlow Condensed',sans-serif;
+  text-shadow:0 5px 30px #000; pointer-events:none;
+}
+.race-track-card {
+  max-width:780px; margin:9vh auto 0; padding:20px;
+  background:#07111ddd; border:1px solid #ffffff26; border-radius:9px;
+  box-shadow:0 20px 60px #0006;
+}
+.race-track-heading { color:#aebbc5; font-size:9px; font-weight:900; letter-spacing:1.7px; margin-bottom:17px; }
+.race-rows { display:grid; gap:12px; }
+.race-row { display:grid; grid-template-columns:34px 115px 1fr 54px; align-items:center; gap:12px; }
+.race-place { color:#aebbc5; font:800 17px 'Barlow Condensed',sans-serif; }
+.race-driver { font-size:10px; font-weight:800; letter-spacing:.5px; }
+.race-driver small { display:block; margin-top:3px; color:#8796a2; font-size:8px; font-weight:600; }
+.race-bar { height:9px; border-radius:10px; background:#ffffff16; overflow:hidden; }
+.race-bar span { display:block; height:100%; width:0; border-radius:10px; transition:width .2s; }
+.race-percent { color:#c8d2da; font-size:9px; text-align:right; font-weight:800; }
+.race-row.player .race-driver,.race-row.player .race-place { color:var(--gold); }
+.race-instructions { margin:18px auto; text-align:center; color:#b5c1cb; font-size:9px; font-weight:800; letter-spacing:1.3px; }
+.race-bottom { max-width:780px; margin:20px auto; padding:15px 18px; background:#ffffff0b; border:1px solid #ffffff1c; border-radius:7px; }
+.race-bottom strong { display:block; margin-top:4px; font:900 28px 'Barlow Condensed',sans-serif; }
+.race-exit { background:#1a2b3a; color:#fff; border:1px solid #ffffff35; }
+.race-result {
+  position:absolute; inset:0; z-index:3; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; padding:25px; text-align:center;
+  background:radial-gradient(ellipse,#1d3448f5,#060c13f7 75%);
+}
+.result-kicker { color:var(--gold); font-size:10px; font-weight:900; letter-spacing:3px; }
+.race-result h2 { margin:12px 0; font:900 clamp(50px,9vw,90px) 'Barlow Condensed',sans-serif; letter-spacing:3px; }
+.race-result p { max-width:470px; color:#c4cfd8; font-size:12px; line-height:1.6; }
+.result-stars { color:var(--gold); font-size:32px; letter-spacing:8px; margin:8px; }
+.race-result button { margin-top:16px; min-width:190px; padding:15px 22px; }
+.promotion-scene {
+  position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; padding:25px;
+  background:radial-gradient(ellipse at center,#59401c 0%,#172434 43%,#050a10 100%);
+  animation:promotionIn .7s ease both;
+}
+.promotion-scene .promotion-overline { color:#ffd477; font-size:10px; font-weight:900; letter-spacing:4px; }
+.promotion-scene h2 { margin:16px 0 8px; font:900 clamp(45px,9vw,92px) 'Barlow Condensed',sans-serif; letter-spacing:4px; text-shadow:0 5px 30px #000; }
+.promotion-scene p { max-width:500px; color:#d4dce3; font-size:12px; line-height:1.7; }
+.promotion-scene .promotion-rank { color:#ffcf69; font:800 22px 'Barlow Condensed',sans-serif; letter-spacing:2px; margin:15px; }
+.promotion-scene button { margin-top:18px; padding:15px 28px; }
+@keyframes promotionIn { from {opacity:0;transform:scale(1.05)} to {opacity:1;transform:scale(1)} }
+@media(max-width:650px) {
+ .ranked-summary { grid-template-columns:1fr 1fr; }
+ .ranked-summary > div:last-child { grid-column:1/-1; }
+ .ranked-bottom { align-items:stretch; flex-direction:column; }
+ .ranked-start { width:100%; }
+ .ranked-race-screen { padding:16px; }
+ .race-track-card { margin-top:5vh; padding:12px; }
+ .race-row { grid-template-columns:22px 75px 1fr 35px; gap:6px; }
+ .race-driver { font-size:8px; }
+ .race-driver small { font-size:7px; }
+ .race-bottom { gap:10px; }
+}
+
+/* Visibility safeguards: the result overlay must never cover a race before a finish. */
+.ranked-race-screen.hidden,.race-result.hidden{display:none!important}
+
+/* Competitive race HUD: transparent overlay keeps the full 3D circuit visible. */
+.ranked-race-screen{position:absolute;inset:0;z-index:12;padding:18px 22px;background:transparent!important;backdrop-filter:none!important;overflow:hidden;pointer-events:none}
+.ranked-race-screen .race-topline{position:absolute;left:22px;top:16px;display:block;padding:10px 14px;background:#07111dcc;border:1px solid #ffffff2a;border-radius:7px;min-width:190px;pointer-events:none}
+.ranked-race-screen .race-topline h2{font-size:clamp(20px,2.6vw,32px);margin:2px 0}
+.ranked-race-screen .race-kicker{font-size:8px}
+.ranked-race-screen .race-lap{display:inline-block;margin-top:4px;padding:6px 9px;font-size:8px}
+.ranked-race-screen .race-track-card{position:absolute;top:16px;right:18px;width:min(340px,38vw);max-width:none;margin:0;padding:12px 14px;background:#07111dcc;border:1px solid #ffffff30;border-radius:8px;box-shadow:0 10px 35px #0007;pointer-events:none}
+.ranked-race-screen .race-track-heading{font-size:8px;margin-bottom:8px}
+.ranked-race-screen .race-rows{gap:6px}
+.ranked-race-screen .race-row{grid-template-columns:23px 75px 1fr 32px;gap:6px}
+.ranked-race-screen .race-place{font-size:13px}
+.ranked-race-screen .race-driver{font-size:8px}
+.ranked-race-screen .race-driver small{font-size:6px;margin-top:1px}
+.ranked-race-screen .race-bar{height:6px}
+.ranked-race-screen .race-percent{font-size:7px}
+.ranked-race-screen .race-instructions{position:absolute;left:22px;bottom:18px;margin:0;padding:10px 13px;border-radius:6px;background:#07111dcc;border:1px solid #ffffff26;font-size:8px;pointer-events:none}
+.ranked-race-screen .race-bottom{position:absolute;right:18px;bottom:18px;width:min(340px,38vw);max-width:none;margin:0;padding:10px 13px;background:#07111dcc;border:1px solid #ffffff30;border-radius:7px;pointer-events:auto}
+.ranked-race-screen .race-bottom strong{font-size:22px}
+.ranked-race-screen .race-exit{padding:10px 14px;font-size:9px;pointer-events:auto}
+.ranked-race-screen .race-countdown{top:47%;font-size:clamp(70px,12vw,125px);text-shadow:0 5px 35px #000,0 0 22px #ffb52e66}
+.ranked-race-screen .race-result{pointer-events:auto;background:radial-gradient(ellipse,#172b3beF,#050a10f5 75%)}
+#rankedRaceScreen.hidden,#normalRaceScreen.hidden{display:none!important}
+#rankedRaceScreen:not(.hidden),#normalRaceScreen:not(.hidden){pointer-events:none}
+#rankedRaceScreen .race-result,#rankedRaceScreen .promotion-scene,#normalRaceScreen .race-result{pointer-events:auto}
+.ranked-start{background:linear-gradient(135deg,#ffd36b,#f2a51d)!important;color:#101820!important;border:2px solid #ffe4a2!important;font-weight:1000!important;font-size:12px!important;letter-spacing:1px;box-shadow:0 0 0 3px #ffb52e22,0 8px 22px #0008!important;text-shadow:none!important;min-width:210px;min-height:48px}
+.ranked-start:hover{filter:brightness(1.13);transform:translateY(-2px)}
+body.race-active #drivingScreen .event-card{display:none!important}
+body.race-active #drivingScreen .bottom-left .status{display:none}
+@media(max-width:650px){.ranked-race-screen{padding:10px}.ranked-race-screen .race-topline{left:9px;top:9px;min-width:135px;padding:7px}.ranked-race-screen .race-track-card{right:8px;top:8px;width:48vw;padding:8px}.ranked-race-screen .race-row{grid-template-columns:18px 55px 1fr 25px;gap:3px}.ranked-race-screen .race-bottom{right:8px;bottom:8px;width:48vw;padding:7px}.ranked-race-screen .race-instructions{left:8px;bottom:8px;max-width:45%;font-size:6px}}
