@@ -1,0 +1,20 @@
+STREET LEGENDS - HIGH GRAPHICS UPDATE
+
+Install:
+1. Extract this ZIP.
+2. Copy all files from the Street_Legends_Ultimate folder into your existing project folder.
+3. Replace files when asked.
+4. Keep all seven files together in the same folder.
+5. Run with VS Code Live Server or publish the folder to GitHub Pages.
+
+Graphics changes:
+- Procedural asphalt and grass surface textures (generated locally in the browser).
+- More detailed player and rival cars with aero pieces, trim, hubs, brake details and exhausts.
+- More detailed competitive circuit with runoff, kerbs, tyre stacks, sponsor boards, pit building and distant landscape.
+- Additional circuit trees and improved scene dressing.
+- Refined renderer resolution and UI visual polish.
+
+Technology:
+This remains a browser game using Three.js/WebGL. C++ or C# would not directly improve its graphics; a Unity/C# port would require a major rebuild. This update keeps the current project and save data structure.
+
+Note: JavaScript syntax and ZIP integrity were checked. A full in-browser performance and visual playtest has not been completed. If performance is slow, lower browser resolution or device graphics settings.
